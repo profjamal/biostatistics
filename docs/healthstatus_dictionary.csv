@@ -1,0 +1,16 @@
+variable,label,unit,coding,note
+id,Participant identifier,,Unique identifier,Not a measurement to summarise
+age,Age,years,Numerical,
+sex,Sex,,Male; Female,Display order in current practicals: Male then Female
+exercise,Exercise level,,Low; Moderate; High,Operational definitions are not recorded in this repository
+smoking,Current smoking,,No; Yes,Definition follows the current teaching scripts
+wt,Weight,kg,Numerical,Baseline measurement
+ht,Height,cm,Numerical,Divide by 100 before calculating BMI
+sbp,Systolic blood pressure,mmHg,Numerical,Baseline measurement
+dbp,Diastolic blood pressure,mmHg,Numerical,Baseline measurement
+hba1c,HbA1c,%,Numerical,Unit follows the current descriptive practical
+hcy,Homocysteine,Not recorded,Numerical,Do not infer an assay unit from the values alone
+wt2,Repeated weight measurement 2,kg,Numerical,Follow-up timing not recorded
+wt3,Repeated weight measurement 3,kg,Numerical,Follow-up timing not recorded
+sbp2,Repeated systolic BP measurement 2,mmHg,Numerical,Follow-up timing not recorded
+sbp3,Repeated systolic BP measurement 3,mmHg,Numerical,Follow-up timing not recorded

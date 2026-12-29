@@ -1,0 +1,25 @@
+# Local R state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+
+# Generated practical files and local cached data
+output/
+outputs/
+practicals/**/data/
+*.rds
+Rplots.pdf
+
+# Book manuscript, chapter sources and rendered publications
+*.qmd
+*.Rmd
+*.docx
+*.pdf
+*.html
+*.epub
+*.tex
+_book/
+_site/
+.quarto/

@@ -1,0 +1,17 @@
+variable,label,unit,coding,note
+ID,Participant identifier,,Unique identifier,Raw names retain their original case
+Age,Age,years,Numerical,
+Sex,Sex,,0 Female; 1 Male,Mapping used in the current STAT7311 intervention practical; do not apply to other files automatically
+Smoking,Current smoking,,0 No; 1 Yes,Mapping used in the current practical
+SBP,Systolic blood pressure,mmHg,Numerical,Baseline measurement
+DBP,Diastolic blood pressure,mmHg,Numerical,Baseline measurement
+Weight,Weight,kg,Numerical,Baseline measurement
+Height,Height,cm,Numerical,Divide by 100 before calculating BMI
+FBS,Fasting blood glucose,mmol/L,Numerical,Baseline measurement
+Intervention,Intervention group,,0 Diet Only; 1 Diet + Exercise,Mapping verified against the book v8 R/setup.R; primary study provenance remains unrecorded
+Weight2,Follow-up weight,kg,Numerical,Follow-up timing not recorded
+SBP2,Follow-up systolic blood pressure,mmHg,Numerical,Follow-up timing not recorded
+DBP2,Follow-up diastolic blood pressure,mmHg,Numerical,Follow-up timing not recorded
+FBS2,Follow-up fasting blood glucose 2,mmol/L,Numerical,Follow-up timing not recorded
+FBS3,Follow-up fasting blood glucose 3,mmol/L,Numerical,Follow-up timing not recorded
+Centre,Study centre,,Centre A; Centre B; Centre C,Geographic locations are not recorded

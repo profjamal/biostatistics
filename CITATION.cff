@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this companion repository and its commit for code or repository resources. Cite original dataset producers separately when established."
+title: "Biostatistics companion resources"
+type: software
+authors:
+  - family-names: "Ab Rahman"
+    given-names: "Jamalludin"
+repository-code: "https://github.com/profjamal/biostatistics"
+url: "https://github.com/profjamal/biostatistics"
