@@ -9,6 +9,7 @@ teaching and book examples.
 - [Dataset catalogue](docs/dataset_catalog.csv)
 - [Data references for the book](docs/book_data_reference.md)
 - [STAT7311 practical scripts](practicals/stat7311/README.md)
+- [STAT7242 advanced biostatistics practicals](practicals/stat7242/README.md)
 - [Earlier workshop resources](archives/README.md)
 
 The book manuscript, chapter sources and rendered book files are kept outside
@@ -28,7 +29,8 @@ that was not recorded in the earlier repository is identified as such.
 
 For *Biostatistics with R*, `intervention.csv` is the main dataset. Six CSVs and
 two R-package datasets are listed in the [book data guide](docs/book_data_reference.md).
-`healthstatus.csv` is used in STAT7311 practicals.
+`healthstatus.csv` is used in STAT7311 practicals. STAT7242 uses the shared
+book companion datasets; see the [STAT7242 data and practical guide](practicals/stat7242/README.md).
 
 ## Layout and file names
 
@@ -36,7 +38,8 @@ two R-package datasets are listed in the [book data guide](docs/book_data_refere
 |---|---|
 | `data/` | Dataset copies for new links and examples |
 | `docs/` | Dataset catalogue, dictionaries and reference guidance |
-| `practicals/stat7311/` | Current session scripts, matching TXT files and projects |
+| `practicals/stat7311/` | Core biostatistics session scripts, matching TXT files and projects |
+| `practicals/stat7242/` | Advanced biostatistics session scripts, matching TXT files and projects |
 | `archives/` | Earlier workshop notes and versioned scripts |
 | `tools/` | Resource consistency checks |
 

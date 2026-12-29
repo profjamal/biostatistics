@@ -33,6 +33,10 @@ dat <- read.csv(url)
 For the independent and paired comparison practical, use `intervention.csv`.
 `healthstatus.csv` has 153 rows; `intervention.csv` has 120. They are separate datasets.
 
+## STAT7242 practical datasets
+
+See the [STAT7242 practical guide](../practicals/stat7242/README.md) for session-specific files. Linear regression, binary logistic regression and repeated measures ANOVA use `intervention.csv`; multinomial and ordinal logistic regression use `mydata3.csv`. Time series uses `co2.csv` and `covid_ts.csv`, plus the Ebola dataset from `outbreaks`. Survival analysis uses `survival::lung`.
+
 ## Definitions and provenance
 
 - [Healthstatus dictionary](../docs/healthstatus_dictionary.csv)
