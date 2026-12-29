@@ -24,7 +24,9 @@ dir.create("output/figures")
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/healthstatus.csv"
 
-dat <- read.csv(url)
+dat <- read.csv(if (file.exists("data/healthstatus.csv")) "data/healthstatus.csv"
+  else if (file.exists("../../../data/healthstatus.csv")) "../../../data/healthstatus.csv"
+  else url)
 
 dat |> write.csv("data/healthstatus.csv", row.names = FALSE)
 

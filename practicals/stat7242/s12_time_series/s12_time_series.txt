@@ -24,7 +24,9 @@ dir.create("output/figures", showWarnings = FALSE)
 # 2. Import and inspect data ----
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/co2.csv"
-co2_raw <- read.csv(if (file.exists("data/co2.csv")) "data/co2.csv" else url)
+co2_raw <- read.csv(if (file.exists("data/co2.csv")) "data/co2.csv"
+  else if (file.exists("../../../data/co2.csv")) "../../../data/co2.csv"
+  else url)
 co2_data <- co2_raw |>
   mutate(date = as.Date(date)) |>
   arrange(date)
@@ -74,10 +76,10 @@ co2_arima
 checkresiduals(co2_arima)
 
 # Assess forecast accuracy using a 24-month chronological holdout.
-co2_train <- head(co2_ts, -24)
-co2_test <- tail(co2_ts, 24)
+co2_train <- window(co2_ts, end = time(co2_ts)[length(co2_ts) - 24])
+co2_test <- window(co2_ts, start = time(co2_ts)[length(co2_ts) - 23])
 train_arima <- auto.arima(co2_train)
-accuracy(forecast(train_arima, h = 24)$mean, co2_test)
+accuracy(forecast(train_arima, h = 24), co2_test)
 
 # 7. Forecast the next 24 months ----
 
@@ -118,7 +120,8 @@ ebola_daily <- ebola_ll |>
 ebola_weekly <- ebola_daily |>
   mutate(week = floor_date(date_of_onset, "week", week_start = 1)) |>
   group_by(week) |>
-  summarise(weekly_cases = sum(cases), .groups = "drop") |>
+  summarise(weekly_cases = sum(cases), days = n(), .groups = "drop") |>
+  filter(days == 7) |>
   arrange(week)
 
 # 9. Define the intervention and segmented model ----
@@ -181,14 +184,16 @@ ggsave("output/figures/figure_03_ebola_its.png", p3, width = 9, height = 5, dpi 
 
 # Interpret baseline trend, immediate level change, and change in slope.
 # The first post-intervention week is coded time_after_lag = 0.
-# Consider changes in surveillance, concurrent interventions and partial weeks.
+# Partial first/last weeks are excluded. Consider surveillance and concurrent interventions.
 # Newey-West corrects standard errors; it does not remove bias or prove causality.
 
 # PART C. Extension: Time trend regression of COVID-19 deaths ----
 # Run independently after class if time is limited.
 
 url_covid <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/covid_ts.csv"
-covid_raw <- read.csv(if (file.exists("data/covid_ts.csv")) "data/covid_ts.csv" else url_covid)
+covid_raw <- read.csv(if (file.exists("data/covid_ts.csv")) "data/covid_ts.csv"
+  else if (file.exists("../../../data/covid_ts.csv")) "../../../data/covid_ts.csv"
+  else url_covid)
 covid_daily <- covid_raw |>
   transmute(date = as.Date(date), new_cases, new_deaths,
             vaccination = people_fully_vaccinated_per_hundred) |>
@@ -196,6 +201,7 @@ covid_daily <- covid_raw |>
 
 # Missing daily counts are not assumed to be zero without justification.
 # Pre-vaccination coverage is set to zero only before the first reported value.
+stopifnot(!anyDuplicated(covid_daily$date))
 first_vac <- min(covid_daily$date[!is.na(covid_daily$vaccination)])
 covid_daily <- covid_daily |>
   mutate(vaccination = ifelse(date < first_vac & is.na(vaccination), 0, vaccination))

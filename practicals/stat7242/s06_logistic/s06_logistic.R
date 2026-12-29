@@ -20,7 +20,9 @@ dir.create("output/figures", showWarnings = FALSE)
 # 2. Import and prepare data ----
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/intervention.csv"
-mydata <- read.csv(if (file.exists("data/intervention.csv")) "data/intervention.csv" else url)
+mydata <- read.csv(if (file.exists("data/intervention.csv")) "data/intervention.csv"
+  else if (file.exists("../../../data/intervention.csv")) "../../../data/intervention.csv"
+  else url)
 head(mydata)
 str(mydata)
 colSums(is.na(mydata))
@@ -147,7 +149,9 @@ tab1 |> as_flex_table() |> save_as_docx(path = "output/tables/table_01_logistic.
 # Run after the core practical, if time permits.
 
 url3 <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/mydata3.csv"
-mydata3 <- read.csv(if (file.exists("data/mydata3.csv")) "data/mydata3.csv" else url3)
+mydata3 <- read.csv(if (file.exists("data/mydata3.csv")) "data/mydata3.csv"
+  else if (file.exists("../../../data/mydata3.csv")) "../../../data/mydata3.csv"
+  else url3)
 mydata3 <- mydata3 |>
   mutate(
     BPstatus = factor(BPstatus, levels = c("Normal", "Pre-hypertension", "Hypertension")),

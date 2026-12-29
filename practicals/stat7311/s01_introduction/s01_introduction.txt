@@ -97,9 +97,11 @@ dat <- dat |>
                         levels = c("Normal", "Overweight", "Obesity"))
   )
 
-# 9. Read data from GitHub: internet required.
+# 9. Read local data or download from GitHub.
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/healthstatus.csv"
-dat2 <- read.csv(url)
+dat2 <- read.csv(if (file.exists("data/healthstatus.csv")) "data/healthstatus.csv"
+  else if (file.exists("../../../data/healthstatus.csv")) "../../../data/healthstatus.csv"
+  else url)
 head(dat2)
 str(dat2)
 write.csv(dat2, "data/healthstatus.csv", row.names = FALSE)

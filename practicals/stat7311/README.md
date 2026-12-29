@@ -15,10 +15,12 @@ Session 14 is a reporting practical using outputs from Session 13. Its Word
 handout and slide deck are supplied through the course materials, rather than
 publishing book or course-document sources here.
 
-Sessions 07 and 08-11 completed successfully in fresh R 4.5.3 sessions before
-this reorganisation. The repository copies change their data URL to `data/`;
-the underlying dataset blobs are unchanged. Sessions 01 and 13 were parsed
-for syntax; full execution is not claimed for those sessions.
+All four scripts (S01, S07, S08-11 and S13) completed end-to-end in fresh R
+4.6.2 sessions on 29 December 2026, using the repository's exact teaching
+datasets. Tables and figures were generated successfully. CSVs are read from
+the session's data folder, the repository's shared data folder, or the GitHub
+URL, in that order. The S13 prevalence plot and verification table both use
+approximate Wald 95% confidence intervals.
 
 Packages depend on the script: tidyverse, gtsummary, labelled, flextable, psych,
 car, writexl and REdaS. Install the packages used by the selected practical.

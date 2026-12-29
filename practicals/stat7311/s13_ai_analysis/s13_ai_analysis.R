@@ -30,7 +30,7 @@
 # uncertainty and limitations, then justifies proportionate public health actions.
 # Submit the script, outputs, logs and your own interpretation through the course
 # channel. Acknowledge AI assistance. Never upload the submission to AI.
-# Read prompts_and_checks.txt; attempt each task before using the reference code.
+# Read the separately supplied prompts_and_checks.txt before using the reference code.
 
 
 # 1. Prepare the data ----
@@ -53,10 +53,12 @@ library(gtsummary)
 library(flextable)
 library(REdaS)
 
-# Setup 3. Import directly from GitHub
+# Setup 3. Import local data or download from GitHub
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/healthstatus.csv"
-dat_ori <- read.csv(url)
+dat_ori <- read.csv(if (file.exists("data/healthstatus.csv")) "data/healthstatus.csv"
+  else if (file.exists("../../../data/healthstatus.csv")) "../../../data/healthstatus.csv"
+  else url)
 
 # Setup 4. Select variables
 
@@ -132,12 +134,12 @@ prev
 barplot(prev, ylim = c(0, 100),
         main = "Figure 1. BP status with approximate 95% CIs")
 
-# Verify 95% CI
+# Verify the same approximate (Wald) 95% CI
 
 fig1 <- dat |> 
   select(bp_status) |> 
-  tbl_summary() |> 
-  add_ci()
+  tbl_summary(type = all_categorical() ~ "categorical") |>
+  add_ci(method = all_categorical() ~ "wald")
 
 fig1
 
@@ -165,7 +167,8 @@ tab2 <- dat |>
     statistic = all_continuous() ~ "{mean} ({sd})",
     digits = all_continuous() ~ 1
   ) |>
-  add_p(test = all_continuous() ~ "t.test",
+  add_p(test = list(all_continuous() ~ "t.test",
+                    all_categorical() ~ "chisq.test.no.correct"),
         pvalue_fun = label_style_pvalue(digits = 3)) |>
   modify_caption("Table 2. Factors associated with BP status: bivariable analysis.")
 tab2

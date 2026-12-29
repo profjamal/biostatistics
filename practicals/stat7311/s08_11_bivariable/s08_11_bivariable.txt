@@ -24,7 +24,9 @@ dir.create("output/figures")
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/intervention.csv"
 
-dat <- read.csv(url)
+dat <- read.csv(if (file.exists("data/intervention.csv")) "data/intervention.csv"
+  else if (file.exists("../../../data/intervention.csv")) "../../../data/intervention.csv"
+  else url)
 
 dat |> write.csv("data/intervention.csv", row.names = FALSE)
 
@@ -35,7 +37,7 @@ str(dat)
 nrow(dat)
 colSums(is.na(dat))
 
-# Sex: 1 Male, 0 Female. Smoking/intervention: 0 No, 1 Yes.
+# Sex: 1 Male, 0 Female. Smoking: 0 No, 1 Yes; intervention: 0 Diet Only, 1 Diet + Exercise.
 # BMI: <25, 25 to <30, >=30; the first group includes underweight.
 # High BP: SBP >=140 OR DBP >=90 mmHg; a screening classification.
 
@@ -45,7 +47,7 @@ dat <- dat |>
     sex = factor(sex, levels = c(1, 0), labels = c("Male", "Female")),
     smoking = factor(smoking, levels = c(0, 1), labels = c("No", "Yes")),
     intervention = factor(
-      intervention, levels = c(0, 1), labels = c("No", "Yes")
+      intervention, levels = c(0, 1), labels = c("Diet Only", "Diet + Exercise")
     ),
     centre = factor(centre),
     bmi = weight / (height / 100)^2,

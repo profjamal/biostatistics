@@ -20,7 +20,9 @@ dir.create("output/figures", showWarnings = FALSE)
 # 2. Import and prepare data ----
 
 url <- "https://raw.githubusercontent.com/profjamal/biostatistics/main/data/intervention.csv"
-mydata <- read.csv(if (file.exists("data/intervention.csv")) "data/intervention.csv" else url)
+mydata <- read.csv(if (file.exists("data/intervention.csv")) "data/intervention.csv"
+  else if (file.exists("../../../data/intervention.csv")) "../../../data/intervention.csv"
+  else url)
 head(mydata)
 str(mydata)
 colSums(is.na(mydata))
